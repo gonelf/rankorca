@@ -1,7 +1,6 @@
 # RankOrca
 
-A free agent skill that turns your coding agent into your SEO operator —
-plus an optional paid backlink exchange for when articles alone aren't enough.
+A free agent skill that turns your coding agent into your SEO operator.
 
 You already pay for Claude Code / Codex. RankOrca teaches that agent to:
 
@@ -12,15 +11,15 @@ You already pay for Claude Code / Codex. RankOrca teaches that agent to:
 4. Publish to your repo as MDX, to your CMS via webhook, or as a draft file.
 5. Run a weekly loop: what to write next, what to fix, what is gaining impressions.
 
-## Install
+No $99/month content tool. Your agent, your subscription, your repo.
 
-With the skills CLI (once published):
+## Install
 
 ```bash
 npx skills add gonelf/rankorca
 ```
 
-Manual install today — copy the skill into your project:
+Manual install — copy the skill into your project:
 
 ```bash
 mkdir -p .claude/skills
@@ -47,43 +46,26 @@ Then just ask your agent:
 First run creates `.rankorca.json` (site, niche, competitors, publish
 method) so you only answer setup questions once.
 
-## Free skill vs paid exchange
+## Proof
 
-| | Free skill | Exchange membership (planned $39–49/mo) |
-| --- | --- | --- |
-| Keyword research | ✅ your agent + web search | ✅ |
-| Article writing/publishing | ✅ your agent, your site | ✅ |
-| Internal linking, schema, QA checker | ✅ | ✅ |
-| Backlinks from other members' sites | ❌ | ✅ 3–5/month target |
-| Link matching, verification, credits | ❌ | ✅ server-side |
-
-Articles without backlinks often stall. The exchange is the part you cannot
-DIY: members' articles link to each other contextually, matched ABC-style
-(you link to B, C links to you — never a direct swap), give-first for new
-members, every placement verified by crawler before credits count.
-
-The skill already contains the exchange client hooks
-(`skills/rankorca/scripts/exchange.py`). They stay dormant until you join
-and set `RANKORCA_API_URL` + `RANKORCA_API_KEY`; without them the free
-skill works standalone and the exchange steps are skipped cleanly.
+Built and dogfooded in public. The first article produced with this workflow
+is live on the author's own product:
+[Gmail "Send mail as" ends January 2027](https://getmanyinbox.com/guides/gmail-send-mail-as-ending/)
+— keyword research, writing, internal linking and QA checks all run through
+the skill. The draft is in `examples/manyinbox-gmail-send-as.mdx`.
 
 ## Honest limits
 
 - **SEO is slow.** Indexing 1–2 weeks, impressions 3–6, rankings and
   AI-search citations 6–12 weeks on winnable keywords. Anyone promising
   faster is selling something.
-- **The exchange is a link exchange.** Google's spam policies treat
-  coordinated link schemes as a violation; ABC matching and contextual
-  placement reduce the footprint but do not make it policy-compliant.
-  Exchange links should be a minority of your link profile. We will never
-  promise rankings or "safe" links.
-- **Quality is gated.** Sites are approved before joining the exchange
-  (indexed, real business, niche-relevant). Slop farms get rejected, which
-  is the point.
 - **Your agent writes, you review.** The first articles always get human
   review. The pre-publish checker catches structure and slop phrases; it
   cannot catch a wrong claim about your product — that is on the brief and
   your read-through.
+- **Articles are not the whole game.** Rankings also need links and a site
+  worth linking to. This skill handles the content side properly; it does
+  not promise rankings.
 
 ## What's in here
 
@@ -95,25 +77,21 @@ skills/rankorca/
     internal_links.py       sitemap -> internal-link candidates + cannibalization check
     scaffold.py             MDX article skeleton with frontmatter + FAQ schema
     check_article.py        pre-publish QA (words, headings, links, meta, slop phrases)
-    exchange.py             paid-network client (dormant without RANKORCA_API_URL)
   references/
     article-quality.md      hard rules for every article
     keyword-research.md     winnable keywords without paid APIs
-    exchange-rules.md       give-first, ABC matching, policy risk
-examples/                   sample scaffold + checker output
+examples/                   sample articles + checker output
+landing/                    rankorca.com landing page
 ```
 
 ## Roadmap
 
 - [x] Free skill v0: research → write → check → publish (MDX/webhook/draft)
-- [ ] Exchange server: registration, ABC matching, verification crawler, credits
-- [ ] Founding cohort: first ~30 approved indie sites, give-first
 - [ ] Search Console integration for the weekly loop
-- [ ] Hosted autopilot for non-devs (we run the pipeline, you approve)
-- [ ] Directory-submission bundle for extra legitimate links
+- [ ] More publish targets (WordPress, Ghost, Webflow)
+- [ ] Hosted version for non-devs (we run the pipeline, you approve)
 
 ## Status
 
-v0, pre-launch. Name and pricing are tentative. The exchange server does not
-exist yet — the client hooks and rules are here so the skill is ready when it
-does, and so you can read exactly what you would be joining.
+v0, free and MIT licensed. Issues and PRs welcome — especially real
+articles it produced for your product, good or bad.
