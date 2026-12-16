@@ -1,0 +1,87 @@
+---
+title: "Gmail Send mail as ends January 2027: what multi-product founders do instead"
+description: "Google removes Gmail Send mail as for third-party addresses in January 2027. If you answer support for several products from one Gmail, here is the migration."
+date: 2026-12-16
+---
+
+# Gmail "Send mail as" ends January 2027: what multi-product founders do instead
+
+If you run several products, you probably know this setup by heart. Every product has a support@ address on its own domain. All of it forwards into one Gmail. And when you reply, Gmail's "Send mail as" puts the right product's address on the From line, so customers never see your personal email.
+
+That setup has an expiry date. Google is removing "Send mail as" for third-party addresses in January 2027, weeks from now. This guide covers what exactly ends, how to check whether you are affected, and the three realistic ways to keep answering support for all your products from one place.
+
+## What Google is removing
+
+Google's help page, [Learn about changes to third-party email account support in Gmail](https://support.google.com/mail/answer/17101213), sets the timeline plainly. The announcement and notice period ran through late 2026, new configurations may already be restricted, and in January 2027 Gmail fully removes three features: "Send as" for third-party accounts, Gmailify, and POP fetching ("Check mail from other accounts").
+
+"Third-party" means any address Google does not host. That includes the obvious Yahoo and Outlook addresses, and it also includes support@yourproduct.com if that domain's mail lives outside Google Workspace — for example with a registrar, a forwarding service, or a mailbox provider. The domain being yours does not exempt it. What matters is who hosts it.
+
+Google gives no exact day in January, so treat the start of the month as your deadline. If your support workflow depends on Send mail as, migrating during the holidays is not ideal, but discovering it broken in January is worse.
+
+## Are you affected? The two-minute check
+
+Open Gmail on a computer, go to Settings, then "See all settings", then the "Accounts and import" tab. Look at two sections.
+
+First, "Send mail as". Every address listed there that is not a Gmail address or an alias on your own Google Workspace domain loses Send as in January. If your products' support addresses are in that list and their domains are not on Workspace, you are affected.
+
+Second, "Check mail from other accounts". If Gmail fetches any product mailbox over POP, that fetching stops too. Mail already imported stays in your mailbox, but new mail stops arriving through that route.
+
+If both sections only contain Google-hosted addresses, you can stop reading. Nothing changes for you.
+
+## What still works
+
+Forwarding into Gmail keeps working. Your other provider can still auto-forward mail to your Gmail address, so receiving support email in one place is not the problem. The problem is only the reply: without Send mail as, your answer leaves from your personal Gmail address, and the customer sees a stranger answering for your product.
+
+Gmail-to-Gmail aliases and Google Workspace "Send as" are not affected. Third-party accounts added to the Gmail mobile app keep working there. Desktop clients such as Thunderbird, Apple Mail and Outlook can still read Gmail over IMAP. Those facts shape the options below.
+
+## Option 1: Google Workspace for every domain
+
+The Google-native fix is to move each product domain onto Google Workspace, where aliases keep Send as alive. For one product this is fine. For a portfolio it multiplies: Workspace is priced per user, and each domain you add either becomes an alias domain on one account, with shared sending limits and one identity pool, or its own account with its own bill.
+
+It also means moving mail hosting for every product to Google, DNS changes included, to preserve a workflow that was free. If you already pay for Workspace and run one or two products, this is probably your answer. If you run five or more, do the arithmetic before committing. Our [ManyInbox vs Google Workspace comparison](/vs/google-workspace/) breaks down where each setup wins.
+
+## Option 2: A desktop client, or the Gmail mobile app
+
+Google's own suggested alternatives are a dedicated mail app, a desktop client, or the Gmail mobile app with each account added separately. Thunderbird and Apple Mail handle multiple accounts and identities well, and they cost nothing.
+
+The trade-off is workflow. Each product becomes its own account with its own folders, notifications and search. There is no single list of "support waiting across everything", no shared state, and answering from your phone means switching accounts in the app. For two products, acceptable. For the founder with ten support addresses, this recreates the tab-juggling the Gmail setup existed to avoid.
+
+## Option 3: A forward-in inbox with locked reply identity
+
+The third option keeps the shape of the old setup without depending on Gmail. Your products' support addresses forward into one inbox, as they do today. When you reply, the inbox sends from the exact address the mail arrived on. The identity is locked to the thread, so a wrong-brand reply is not a mistake you can make by picking the wrong From line.
+
+That is what [ManyInbox](/) does. You keep your current email setup and forward each domain's support mail in. Replies go out as support@thatproduct.com, every time. It is free for 3 domains, and the founding Indie plan is $5/month for unlimited domains, because an indie dev with many small products should not pay per mailbox to answer their own customers.
+
+Whichever route you pick, the underlying decision is the same one covered in our [guide to support email for multiple domains](/guides/support-email-multiple-domains/): receiving mail in one place is easy, and replying as the right brand is the part that needs a system. Gmail used to be that system for free. From January, it is not.
+
+## Migration checklist before January
+
+1. Run the two-minute check above and list every affected address.
+2. Decide per address: Workspace, desktop client, or forward-in inbox. Mixed setups are fine.
+3. Set up the new route while Send mail as still works, and send a test reply to an outside address. Check the From line, and check SPF and DKIM pass for your domain, since mail leaving through a new route has to authenticate as your domain or it can fail DMARC.
+4. If you relied on POP fetching, replace it with forwarding from the provider so new mail keeps arriving.
+5. Update any canned replies and signatures while you are in there. Our free [canned responses tool](/tools/canned-responses/) keeps them in one place.
+
+Do it in December, while the old setup still works as a fallback. January is when everyone else migrates at once.
+
+## FAQ
+
+### Does this affect Google Workspace aliases?
+
+No. Google says Gmail-to-Gmail aliases and Google Workspace "Send as" functionality is not affected. Only third-party addresses lose the feature.
+
+### I forward support@myproduct.com to Gmail. Am I affected?
+
+Receiving still works, because forwarding into Gmail is unchanged. Replying as support@myproduct.com from Gmail stops in January 2027 if that domain is not hosted on Google Workspace.
+
+### What happens to mail Gmail already fetched over POP?
+
+It stays in your mailbox. Google says messages already imported from a third-party account remain. Only new fetching stops.
+
+### Can I still use the Gmail mobile app for other accounts?
+
+Yes. Adding a third-party account to the Gmail app on Android, iPhone or iPad keeps working, because the app connects to that provider directly rather than through Send as.
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Gmail Send mail as ending affect Google Workspace aliases?","acceptedAnswer":{"@type":"Answer","text":"No. Gmail-to-Gmail aliases and Google Workspace Send as are not affected. Only third-party addresses lose the feature in January 2027."}},{"@type":"Question","name":"I forward support email to Gmail. Am I affected?","acceptedAnswer":{"@type":"Answer","text":"Receiving still works because forwarding into Gmail is unchanged. Replying as your product address from Gmail stops if the domain is not hosted on Google Workspace."}}]}
+</script>
