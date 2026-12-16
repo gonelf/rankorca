@@ -35,8 +35,6 @@ def main() -> int:
     ap.add_argument("--region", default="United States", help="Keyword region")
     ap.add_argument("--banned-phrase", action="append", default=[],
                     help="Phrase the writer must never use (repeatable)")
-    ap.add_argument("--forbidden-domain", action="append", default=[],
-                    help="Exchange: domain you never want links from/to (repeatable)")
     ap.add_argument("--force", action="store_true", help="Overwrite existing config")
     args = ap.parse_args()
 
@@ -68,11 +66,6 @@ def main() -> int:
         "language": args.language,
         "keyword_region": args.region,
         "banned_phrases": args.banned_phrase,
-        "exchange": {
-            "member": False,
-            "forbidden_domains": args.forbidden_domain,
-            "note": "Set member=true only after joining the paid exchange and setting RANKORCA_API_URL/RANKORCA_API_KEY.",
-        },
         "published_keywords": [],
     }
     path.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
