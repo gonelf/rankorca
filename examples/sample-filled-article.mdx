@@ -1,0 +1,134 @@
+---
+title: "Shared inbox for indie developers with several products"
+slug: "shared-inbox-for-indie-developers"
+description: "One inbox for every product domain you own: how indie developers route support email from several products into a single place without changing MX records."
+keyword: "shared inbox for indie developers"
+author: "Gonçalo"
+date: "2026-12-16"
+draft: true
+---
+
+# Shared inbox for indie developers with several products
+
+If you run several small products, each one grows its own support address, and
+soon you are checking five inboxes to find one customer email. A shared inbox
+for indie developers fixes that by forwarding every product's mail into one
+place, where you reply from the correct product identity without logging into
+separate accounts.
+
+## The problem: one inbox per product does not scale
+
+A single product is easy. You create support@yourdomain.com, check it in the
+morning, and move on. The second product doubles the checking. By the fifth,
+you have a folder of half-remembered logins, a phone full of mail apps, and
+the constant suspicion that a paying customer is waiting in an inbox you
+forgot existed.
+
+The usual workarounds each break something. Forwarding everything to your
+personal Gmail mixes customer mail with personal mail and makes replies come
+from the wrong address. A full Google Workspace seat per domain costs real
+money for products that may earn nothing yet. And helpdesk software built for
+support teams assumes a team — queues, assignments, SLAs — when the actual
+team is you, at midnight, between deploys.
+
+## How a shared inbox should work for a solo founder
+
+Three things matter more than any feature list:
+
+1. **Keep your current email setup.** You should not have to move MX records
+   or abandon addresses that already work. Forwarding mail in from each
+   domain is enough to start.
+2. **Locked reply identity.** When a customer writes to product A, the reply
+   must come from product A, every time, without you picking from a dropdown
+   and occasionally picking wrong.
+3. **Waiting vs answered at a glance.** The only triage a solo founder needs
+   is: who is still waiting for a reply, and for how long.
+
+Our longer guide on [support email across multiple domains](/guides/support-email-multiple-domains/)
+walks through the forwarding setup domain by domain.
+
+## What it costs at indie scale
+
+Price the alternatives honestly. A Google Workspace seat is roughly the cost
+of a coffee per domain per month, which sounds trivial until five domains
+make it a line item larger than the revenue of three of the products. Helpdesk
+tools price per agent, which is fair for teams and wasteful for one person
+wearing five hats. The [canned responses tool](/tools/canned-responses/) we
+built exists because the same five answers cover most indie support mail, and
+typing them from scratch in five different inboxes is where the time goes.
+
+The real cost is not the subscription. It is a churned customer who emailed
+twice, got no answer, and cancelled. For a product with twenty customers,
+one silent churn is five percent of revenue.
+
+## Mistakes to avoid
+
+- **Replying from the wrong identity.** Nothing erodes trust faster than a
+  support reply from your personal address or, worse, from a different
+  product the customer has never heard of.
+- **Letting forwards land in spam.** Test each domain's forwarding with a
+  real external message, and check authentication headers before you rely
+  on it.
+- **Buying team software for a team of one.** If a tool's onboarding asks
+  you to invite your team and set up departments, it is solving a problem
+  you do not have yet.
+- **No waiting queue.** An inbox sorted only by date hides the customer who
+  wrote three days ago under today's newsletters. Sort by who is waiting.
+
+Google's own guidance on [structured data for FAQ pages](https://schema.org/FAQPage)
+is a reminder that the same clarity helps machines too: label what things
+are, and both customers and search engines find answers faster.
+
+A simple weekly habit keeps the system honest: every Monday, open the
+waiting view before anything else, answer or explicitly defer every thread
+older than a day, and note which questions repeated. Repeated questions are
+documentation you have not written yet, and each one you publish is a support
+email you will never receive again. That loop, run consistently, is worth
+more than any single feature a helpdesk can sell you.
+
+## Where ManyInbox fits
+
+[ManyInbox](/) is built for exactly this shape of problem: several products,
+one founder, mail forwarded in from each domain, replies locked to the right
+identity, and a waiting/answered view instead of team queues. The free plan
+covers 3 domains and 5 inboxes; the founding Indie plan is $5/month for
+unlimited domains and inboxes. It does not do live chat, phone support, or
+team assignment — if you need those, buy a real helpdesk. If you need to
+stop missing customer email across your products, that is the whole job.
+
+## Frequently asked questions
+
+### Do I have to change my MX records?
+
+No. Forwarding from your current provider into one inbox is enough to start,
+so your existing addresses and setup keep working.
+
+### Can I reply from each product's address?
+
+Yes, and the reply identity is locked to the product the customer wrote to,
+so you cannot accidentally answer from the wrong domain.
+
+### Is a shared inbox worth it for two products?
+
+Two products is where it starts paying off: one place to check, no wrong
+identity replies, and a waiting queue across both. Below that, a single
+mailbox is fine.
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I have to change my MX records?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. Forwarding from your current provider into one inbox is enough to start, so your existing addresses and setup keep working."}
+    },
+    {
+      "@type": "Question",
+      "name": "Can I reply from each product's address?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes, and the reply identity is locked to the product the customer wrote to, so you cannot accidentally answer from the wrong domain."}
+    }
+  ]
+}
+</script>

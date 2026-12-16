@@ -1,0 +1,23 @@
+{
+  "site_url": "https://getmanyinbox.com",
+  "site_name": "ManyInbox",
+  "niche": "email tools for indie developers",
+  "audience": "indie founders with several products",
+  "competitors": [
+    "https://example-rival.com"
+  ],
+  "publish_method": "draft",
+  "blog_path": "content/blog",
+  "webhook_url": "",
+  "language": "English (US)",
+  "keyword_region": "United States",
+  "banned_phrases": [],
+  "exchange": {
+    "member": false,
+    "forbidden_domains": [
+      "example-rival.com"
+    ],
+    "note": "Set member=true only after joining the paid exchange and setting RANKORCA_API_URL/RANKORCA_API_KEY."
+  },
+  "published_keywords": []
+}
