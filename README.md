@@ -87,7 +87,7 @@ landing/                    rankorca.com landing page
 ## Roadmap
 
 - [x] Free skill v0: research → write → check → publish (MDX/webhook/draft)
-- [ ] Search Console integration for the weekly loop
+- [ ] **Direct Google Search Console pull (top priority)** — read-only via a service account you add to your property; weekly loop starts from your real data: low-CTR pages get title/meta fixes, positions 8–20 get expansions, queries with impressions but no page become new articles. No manual CSV export.
 - [ ] More publish targets (WordPress, Ghost, Webflow)
 - [ ] Hosted version for non-devs (we run the pipeline, you approve)
 
