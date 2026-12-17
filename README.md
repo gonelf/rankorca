@@ -77,9 +77,11 @@ skills/rankorca/
     internal_links.py       sitemap -> internal-link candidates + cannibalization check
     scaffold.py             MDX article skeleton with frontmatter + FAQ schema
     check_article.py        pre-publish QA (words, headings, links, meta, slop phrases)
+    gsc_pull.py             Search Console pull (read-only) -> weekly action buckets
   references/
     article-quality.md      hard rules for every article
     keyword-research.md     winnable keywords without paid APIs
+    gsc-setup.md            5-minute service-account setup for the GSC pull
 examples/                   sample articles + checker output
 landing/                    rankorca.com landing page
 ```
@@ -87,7 +89,7 @@ landing/                    rankorca.com landing page
 ## Roadmap
 
 - [x] Free skill v0: research → write → check → publish (MDX/webhook/draft)
-- [ ] **Direct Google Search Console pull (top priority)** — read-only via a service account you add to your property; weekly loop starts from your real data: low-CTR pages get title/meta fixes, positions 8–20 get expansions, queries with impressions but no page become new articles. No manual CSV export.
+- [x] **Direct Google Search Console pull** — shipped: `scripts/gsc_pull.py`, read-only service account, weekly loop runs on your real data (setup: `references/gsc-setup.md`) — read-only via a service account you add to your property; weekly loop starts from your real data: low-CTR pages get title/meta fixes, positions 8–20 get expansions, queries with impressions but no page become new articles. No manual CSV export.
 - [ ] More publish targets (WordPress, Ghost, Webflow)
 - [ ] Hosted version for non-devs (we run the pipeline, you approve)
 
