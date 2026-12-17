@@ -103,10 +103,14 @@ After publishing: append the keyword + URL to `published_keywords` in
 
 When the user asks for the weekly run / content plan:
 
-1. Review `published_keywords` and (if they can share it) Search Console
-   data: pages with impressions but low CTR → title/meta fixes; keywords at
-   positions 8–20 → expand that article + add internal links; queries with
-   impressions and no dedicated page → new article candidates.
+1. Review `published_keywords` and pull Search Console data directly:
+   `python3 scripts/gsc_pull.py` (read-only service account; one-time setup
+   in `references/gsc-setup.md` — walk the user through it if credentials
+   are missing, it takes ~5 minutes). It returns three buckets: pages with
+   impressions but low CTR → title/meta fixes; keywords at positions 8–20
+   → expand that article + add internal links; queries with impressions and
+   no dedicated page → new article candidates. Never ask the user to export
+   a CSV by hand if the pull can be set up instead.
 2. Propose the next 3–5 articles from the cluster plan with briefs.
 3. Execute what the user approves; update the config; summarise in
    done / blocked / next form.
